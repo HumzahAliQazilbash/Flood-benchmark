@@ -26,7 +26,7 @@ No reliable cost was found for Sanjen. The one source found gave figures that do
 
 ## Effect on results
 
-The first version of the model valued every hydro site at USD 2.5m per MW and solar at USD 0.8m per MW.
+For comparison only: the first version of the model, now replaced, valued every hydro site at USD 2.5m per MW and solar at USD 0.8m per MW. The current model does not use these rates.
 
 | | First version | Published costs |
 |---|---|---|
@@ -39,11 +39,11 @@ The first version of the model valued every hydro site at USD 2.5m per MW and so
 **What this shows:**
 - **Loss estimates scale directly with value.** Rasuwagadhi drives most of the JRC loss. Its value fell from USD 278m to USD 137m, so JRC losses fell by about 40%.
 - **The main findings hold.** JRC still gives about six times the loss of Aqueduct, and the sites with the most reported damage still show no modelled loss.
-- **A generic rate per MW is a weak assumption for Nepal.** Published hydro costs here range from about USD 1.2m to 3.0m per MW, and several are well below the USD 2.5m rule of thumb.
+- **A generic rate per MW is a weak assumption for Nepal.** Published hydro costs here range from about USD 1.2m to 3.0m per MW, and several are well below the USD 2.5m rule of thumb that the first version used.
 
 ## Why the average and not the median
 
-Estimated sites use the average cost per MW of the five published hydro projects, about USD 1.87m. The median is about USD 1.65m. The average is higher mainly because of Upper Trishuli-1, at about USD 3.0m per MW. With only five data points, that one project raises every estimated site's value by roughly 13% compared with using the median.
+Estimated sites use the average cost per MW of the five published hydro projects, about USD 1.87m. The median, which is not used, would be about USD 1.65m. The average is higher mainly because of Upper Trishuli-1, at about USD 3.0m per MW. With only five data points, that one project raises every estimated site's value by roughly 13% compared with using the median.
 
 ## Devighat: reported damage exceeds its estimated value
 
