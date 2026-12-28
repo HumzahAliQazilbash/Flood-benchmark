@@ -10,11 +10,35 @@ Use Python 3.10 or newer.
 
 ```javascript
 pip install oasislmf
-python build_model.py          # writes the exposure, keys, model data and settings
+python build_model.py          # reads inputs/ through the lookup, writes exposure, keys, model data and settings
 bash run.sh                    # runs Oasis twice: JRC hazard, then Aqueduct hazard
 ```
 
 The results go to `runs/jrc/output/` and `runs/aqueduct/output/`.
+
+## Adding a new asset
+
+All site data lives in three files in `inputs/`:
+
+| File | What it holds |
+|---|---|
+| `inputs/sites.csv` | One row per site: name, asset type, capacity, coordinates, published cost (if any) and flood depths |
+| `inputs/asset_types.csv` | One row per asset type: its OED occupancy and construction codes, damage curve and fallback cost per MW |
+| `inputs/damage_curves.csv` | Damage ratio against depth for each curve |
+
+To add an asset:
+
+1. **Add a row to `inputs/sites.csv`.** Fill in `name`, `asset_type` (`hydro` or `solar`), `capacity_mw`, `latitude` and `longitude`.
+2. **Add its value, if published.** Put the cost in `published_cost`, set `cost_currency` to `USD` or `NPR`, and add the `cost_source`. If you leave these blank, the value is estimated from capacity.
+3. **Give it flood depths, in one of two ways.**
+   - Type the depths into the `jrc_rp*` and `aqueduct_rp*` columns, for example from your Earth Engine scripts.
+   - Or leave them blank and save the hazard maps as GeoTIFFs, named like `hazard_maps/jrc/rp100.tif`. The lookup then reads the depth at the site's coordinates. This needs `pip install rasterio`.
+4. **Mark channel cells if needed.** If a hazard map's wet cell is only the river channel, not the asset, put `jrc`, `aqueduct` or `jrc;aqueduct` in `channel_only`.
+5. **Run it.** Run `python build_model.py`, then `bash run.sh`.
+
+The lookup checks each row as it reads it. It stops with a clear message if a site has an unknown asset type, no depths, coordinates out of range or a duplicate name.
+
+To add a new type of asset, such as wind, add a row to `asset_types.csv` and its curve to `damage_curves.csv`.
 
 ## The four parts of the model
 
@@ -36,7 +60,10 @@ This is an OED (Open Exposure Data) location file with one row per site: its coo
 
 For each location, this file says which hazard cell (`AreaPerilID`) and which damage curve (`VulnerabilityID`) to use. Each site is its own hazard cell. Hydro uses curve 1 and solar uses curve 2.
 
-A real model generates this file with a lookup; here it is written directly.
+`lookup.py` generates this file, as the lookup in a commercial model would. For each site it:
+- picks the damage curve from the asset type;
+- sets the value from the published cost, or from capacity × cost per MW;
+- reads the flood depths from `sites.csv` or from the hazard rasters.
 
 ### 3. Hazard: how deep the water gets
 

@@ -1,0 +1,16 @@
+name,asset_type,capacity_mw,latitude,longitude,published_cost,cost_currency,cost_source,jrc_rp10,jrc_rp100,jrc_rp500,aqueduct_rp10,aqueduct_rp100,aqueduct_rp1000,channel_only,reported_damage_npr_bn
+Rasuwagadhi,hydro,111.0,28.2392,85.3575,18470000000,NPR,Republica: cost rose to NPR 18.47bn,1.485,2.28,2.718,0,0,0,,
+Chilime,hydro,22.1,28.16603,85.34075,,,,0,0,0,0.3853,0.8659,1.3378,aqueduct,
+Langtang Khola,hydro,20.0,28.16389,85.34132,,,,18.14,18.67,18.966,0.3853,0.8659,1.3378,jrc;aqueduct,2.7
+Mailung Khola,hydro,5.0,28.0705,85.2073,,,,8.61,9.219,9.528,0,0,0,,
+Upper Mailung,hydro,14.8,28.0989,85.1833,,,,0,0,0,0,0,0,,0.0286
+Upper Trishuli-3A,hydro,60.0,28.0258,85.1872,125775000,USD,MDWiki: USD 125.775m project cost,0.64,1.02,1.252,0,0,0,,
+Trishuli,hydro,24.0,27.9464,85.1661,,,,0,0,0,0,0,0,,6.75
+Devighat,hydro,14.1,27.8884,85.1345,,,,1.559,2.509,3.089,0,0,0,,4.536
+Nuwakot solar parcel A,solar,12.5,27.88076,85.12425,2000000000,NPR,"Dainiki: about NPR 4bn for 25 MW, split across 2 parcels",0,0,0,0,0,0,,3.5
+Nuwakot solar parcel B,solar,12.5,27.88859,85.13322,2000000000,NPR,"Dainiki: about NPR 4bn for 25 MW, split across 2 parcels",0,0,0,0,0,0,,
+Upper Trishuli-1,hydro,216.0,28.0737,85.208,647000000,USD,Korea JoongAng Daily: USD 647m project,1.0,1.0,1.0,0,0,0,jrc,
+Upper Trishuli-3B,hydro,37.0,27.996,85.1836,8220000000,NPR,Himalayan Times: NPR 8.22bn incl. interest,0,0,0,0.3853,0.8659,1.3378,,
+Sanjen Khola,hydro,78.0,28.2442,85.2861,,,,0,0,0,0,0,0,,
+Middle Trishuli Ganga,hydro,15.6,27.963333,85.175,,,,0,0,0,0.3853,0.8659,1.3378,,
+Super Trishuli (control),hydro,100.0,27.8683,84.6424,136178000,USD,Power Technology: about USD 136.178m,0,0,0,0,0,0,,0.0

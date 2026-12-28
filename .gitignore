@@ -3,3 +3,5 @@ runs/*/input/
 runs/*/log/
 runs/*/static/
 runs/*/run_kernel.sh
+__pycache__/
+hazard_maps/
