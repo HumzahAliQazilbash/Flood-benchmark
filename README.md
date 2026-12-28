@@ -20,15 +20,15 @@ The results go to `runs/jrc/output/` and `runs/aqueduct/output/`.
 
 All site data lives in three files in `inputs/`:
 
-| File | What it holds |
-|---|---|
-| `inputs/sites.csv` | One row per site: name, asset type, capacity, coordinates, published cost (if any) and flood depths |
-| `inputs/asset_types.csv` | One row per asset type: its OED occupancy and construction codes, damage curve and fallback cost per MW |
-| `inputs/damage_curves.csv` | Damage ratio against depth for each curve |
+| File                       | What it holds                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `inputs/sites.csv`         | One row per site: name, asset type, capacity, coordinates, published cost (if any) and flood depths     |
+| `inputs/asset_types.csv`   | One row per asset type: its OED occupancy and construction codes, damage curve and fallback cost per MW |
+| `inputs/damage_curves.csv` | Damage ratio against depth for each curve                                                               |
 
 To add an asset:
 
-1. **Add a row to `inputs/sites.csv`.** Fill in `name`, `asset_type` (`hydro` or `solar`), `capacity_mw`, `latitude` and `longitude`.
+1. **Add a row to inputs/sites.csv.** Fill in `name`, `asset_type` (`hydro` or `solar`), `capacity_mw`, `latitude` and `longitude`.
 2. **Add its value, if published.** Put the cost in `published_cost`, set `cost_currency` to `USD` or `NPR`, and add the `cost_source`. If you leave these blank, the value is estimated from capacity.
 3. **Give it flood depths, in one of two ways.**
    - Type the depths into the `jrc_rp*` and `aqueduct_rp*` columns, for example from your Earth Engine scripts.
@@ -61,6 +61,7 @@ This is an OED (Open Exposure Data) location file with one row per site: its coo
 For each location, this file says which hazard cell (`AreaPerilID`) and which damage curve (`VulnerabilityID`) to use. Each site is its own hazard cell. Hydro uses curve 1 and solar uses curve 2.
 
 `lookup.py` generates this file, as the lookup in a commercial model would. For each site it:
+
 - picks the damage curve from the asset type;
 - sets the value from the published cost, or from capacity × cost per MW;
 - reads the flood depths from `sites.csv` or from the hazard rasters.
@@ -70,7 +71,7 @@ For each location, this file says which hazard cell (`AreaPerilID`) and which da
 **Folder:** `model_data_jrc/` and `model_data_aqueduct/`
 
 - **intensity\_bin\_dict.csv.** Oasis never sees metres, only bin numbers. Bin 1 is dry. The other bins cover 0–0.25 m, 0.25–0.5 m, and so on, up to more than 6 m.
-- **event\_dict.csv and events\_p.csv.** These hold seven events, at the 1-in-10, 20, 50, 100, 200, 500 and 1,000 year floods. Each event stands for a band of return periods, so the 1-in-10 event happens at a rate of 1/10 − 1/20 = 0.05 a year.
+- **event\_dict.csv and events\_p.csv.** These hold seven events, at the 1-in-10, 20, 50, 100, 200, 500 and 1,000 year floods. Each event stands for a band of return periods, ie. the 1-in-10 event happens at a rate of 1/10 − 1/20 = 0.05 a year.
 - **footprint.csv.** This file gives the depth bin at every site for every event. Depths come from the depths you pulled from the JRC maps (1-in-10, 100, 500) and the Aqueduct maps (1-in-10, 100, 1,000). Between those return periods they are interpolated on a log scale.
 - **occurrence\_lt.csv.** This places the events on a 10,000-year timeline at their annual rates, so Oasis can build exceedance probability curves.
 
