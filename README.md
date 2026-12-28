@@ -33,6 +33,7 @@ To add an asset:
 3. **Give it flood depths, in one of two ways.**
    - Type the depths into the `jrc_rp*` and `aqueduct_rp*` columns, for example from your Earth Engine scripts.
    - Or leave them blank and save the hazard maps as GeoTIFFs, named like `hazard_maps/jrc/rp100.tif`. The lookup then reads the depth at the site's coordinates. This needs `pip install rasterio`.
+   - To use more return periods, add a column per return period, for example `jrc_rp20` or `jrc_rp50`. The lookup picks up every `<hazard>_rp<N>` column automatically, and more return periods make the event bands narrower.
 4. **Mark channel cells if needed.** If a hazard map's wet cell is only the river channel, not the asset, put `jrc`, `aqueduct` or `jrc;aqueduct` in `channel_only`.
 5. **Run it.** Run `python build_model.py`, then `bash run.sh`.
 

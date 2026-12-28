@@ -21,8 +21,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INPUTS = os.path.join(HERE, "inputs")
 NPR_PER_USD = 135   # ASSUMPTION: one approximate exchange rate for all rupee figures
 
-# Return periods available in each hazard map
-HAZARD_RPS = {"jrc": [10, 100, 500], "aqueduct": [10, 100, 1000]}
+# Hazard maps used, and the return periods to read for each. Every <hazard>_rp<N> column in
+# inputs/sites.csv is picked up automatically, so adding a column (e.g. jrc_rp20) adds that return period.
+HAZARDS = ["jrc", "aqueduct"]
+
+
+def hazard_rps(sites):
+    rps = {}
+    for h in HAZARDS:
+        found = sorted(int(c.split("_rp")[1]) for c in sites.columns
+                       if c.startswith(f"{h}_rp") and c.split("_rp")[1].isdigit())
+        if not found:
+            raise SystemExit(f"inputs/sites.csv has no {h}_rp<N> columns")
+        rps[h] = found
+    return rps
 
 
 def load_sites():
@@ -112,9 +124,8 @@ def _raster_depth(hazard, rp, lat, lon):
     return max(float(val), 0.0)
 
 
-def depths_for(site, hazard):
+def depths_for(site, hazard, rps):
     """Depths (m) at the hazard map's return periods. Channel-only cells count as dry at the asset."""
-    rps = HAZARD_RPS[hazard]
     if hazard in site.channel_only.split(";"):
         return rps, [0.0] * len(rps)
     depths = []
@@ -134,6 +145,7 @@ def run_lookup():
     """Returns one dict per site with everything build_model.py needs, in sites.csv order."""
     sites, types = load_sites(), load_asset_types()
     rates = cost_per_mw(sites, types)
+    rps = hazard_rps(sites)
     out = []
     for i, (_, s) in enumerate(sites.iterrows(), start=1):
         vid, occ, con = vulnerability_for(s, types)
@@ -141,5 +153,5 @@ def run_lookup():
         out.append({"loc_id": i, "name": s["name"], "asset_type": s.asset_type, "latitude": s.latitude,
                     "longitude": s.longitude, "vulnerability_id": vid, "occupancy_code": occ,
                     "construction_code": con, "tiv": tiv, "value_source": src,
-                    "depths": {h: depths_for(s, h) for h in HAZARD_RPS}})
+                    "depths": {h: depths_for(s, h, rps[h]) for h in HAZARDS}})
     return out, rates
