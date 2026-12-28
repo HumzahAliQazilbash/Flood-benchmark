@@ -1,6 +1,6 @@
 # Asset values: how they were set
 
-The model needs a value for each site, the amount at risk. PIDG's actual exposure values aren't used here. Instead, each site's value comes from a published project cost, or from an estimate based on capacity where no cost has been published.
+The model needs a value for each site, the amount at risk. No lender's or investor's exposure values are used here. Instead, each site's value comes from a published project cost, or from an estimate based on capacity where no cost has been published.
 
 ## Method
 

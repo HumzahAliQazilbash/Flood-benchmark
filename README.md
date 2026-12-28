@@ -95,4 +95,4 @@ Ground-up loss, full uncertainty:
 2. Asset-specific damage curves for hydropower headworks, powerhouses and solar arrays.
 3. Partial correlation between sites instead of full correlation.
 4. A debris-flow or GLOF hazard layer, which is the hazard that actually caused the loss.
-5. The insurance or financial terms of PIDG's exposure, using the Oasis financial module (FM) on top of the ground-up loss.
+5. The insurance or financial terms of a lender's exposure, using the Oasis financial module (FM) on top of the ground-up loss.

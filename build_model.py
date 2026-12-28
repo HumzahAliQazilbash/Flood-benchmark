@@ -200,7 +200,7 @@ def write_exposure():
         else:
             tiv, src = s[2] * COST_PER_MW[s[1]], f"Estimate: {s[2]} MW x USD {COST_PER_MW[s[1]] / 1e6:.2f}m per MW"
         sources.append({"LocNumber": f"L{i:02d}", "LocName": s[0], "BuildingTIV_USD": round(tiv), "ValueSource": src})
-        loc.append({"PortNumber": "NEPAL1", "AccNumber": "PIDG-DEMO", "LocNumber": f"L{i:02d}", "LocName": s[0],
+        loc.append({"PortNumber": "NEPAL1", "AccNumber": "DEMO", "LocNumber": f"L{i:02d}", "LocName": s[0],
                     "Latitude": s[3], "Longitude": s[4], "CountryCode": "NP",
                     "OccupancyCode": 1300 if s[1] == "hydro" else 1301, "ConstructionCode": 5000,
                     "LocPerilsCovered": PERIL, "BuildingTIV": tiv, "OtherTIV": 0, "ContentsTIV": 0, "BITIV": 0,
