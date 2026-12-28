@@ -41,6 +41,23 @@ The first version of the model valued every hydro site at USD 2.5m per MW and so
 - **The main findings hold.** JRC still gives about six times the loss of Aqueduct, and the sites with the most reported damage still show no modelled loss.
 - **A generic rate per MW is a weak assumption for Nepal.** Published hydro costs here range from about USD 1.2m to 3.0m per MW, and several are well below the USD 2.5m rule of thumb.
 
+## Why the average and not the median
+
+Estimated sites use the average cost per MW of the five published hydro projects, about USD 1.87m. The median is about USD 1.65m. The average is higher mainly because of Upper Trishuli-1, at about USD 3.0m per MW. With only five data points, that one project raises every estimated site's value by roughly 13% compared with using the median.
+
+## Devighat: reported damage exceeds its estimated value
+
+Devighat is a 14.1 MW plant built in 1984, so it is about 42 years old. With no published cost, its estimated value is 14.1 MW × USD 1.87m, or about USD 26m. Its reported preliminary damage is NPR 4.54bn, or about USD 34m. That's more than the whole plant's estimated value.
+
+A model can't lose more than 100% of the value it is given, so here the asset value is the limiting factor, not the damage curve. The value was **not** raised to match the reported damage, because that would tune the model to the answer.
+
+The gap has several likely causes:
+- **Age.** A per-MW estimate based on recent projects understates the cost of rebuilding an old plant at today's prices.
+- **Scope.** The reported damage may cover more than the plant itself, such as the intake and canal, sediment clearance or transmission lines.
+- **Preliminary figures.** Early damage estimates are uncertain and may change.
+
+If a published replacement cost for Devighat is found, it should be used, as for the other seven sites.
+
 ## Limitations
 
 - **Not replacement costs.** These are construction costs from when each figure was reported, between about 2017 and 2026. They are not inflation-adjusted, so older projects are likely undervalued.
