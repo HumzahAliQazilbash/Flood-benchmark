@@ -54,8 +54,11 @@ PUBLISHED_COST_USD = {
     "Nuwakot solar parcel A": (4e9 / 2 / NPR_PER_USD, "Dainiki: about NPR 4bn for 25 MW, split across 2 parcels"),
     "Nuwakot solar parcel B": (4e9 / 2 / NPR_PER_USD, "Dainiki: about NPR 4bn for 25 MW, split across 2 parcels"),
 }
-# Fallback for sites with no published cost: median USD per MW of the five hydro projects above (~1.65m).
-COST_PER_MW = {"hydro": 1.65e6, "solar": 1.2e6}   # ASSUMPTION
+# Fallback for sites with no published cost: average (mean) USD per MW of the published hydro projects.
+CAPACITY_MW = {"Upper Trishuli-1": 216, "Upper Trishuli-3A": 60, "Super Trishuli (control)": 100,
+               "Rasuwagadhi": 111, "Upper Trishuli-3B": 37}
+HYDRO_MEAN_PER_MW = sum(PUBLISHED_COST_USD[k][0] / mw for k, mw in CAPACITY_MW.items()) / len(CAPACITY_MW)
+COST_PER_MW = {"hydro": HYDRO_MEAN_PER_MW, "solar": 1.2e6}   # ASSUMPTION (solar fallback unused)
 VULN_ID = {"hydro": 1, "solar": 2}
 PERIL = "ORF"                                     # OED code for riverine flood
 

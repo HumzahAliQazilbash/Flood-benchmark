@@ -6,7 +6,7 @@ The model needs a value for each site, the amount at risk. No lender's or invest
 
 1. **Search.** Public sources were searched for each site's total project cost.
 2. **Published costs.** Seven sites have one, and the model uses it directly.
-3. **Estimates.** For the other sites, value is capacity × USD 1.65m per MW. That's the median cost per MW of the five hydro projects with published costs.
+3. **Estimates.** For the other sites, value is capacity × USD 1.87m per MW. That's the average cost per MW of the five hydro projects with published costs.
 4. **Currency.** Rupee figures are converted at NPR 135 per USD.
 
 Each site's value and source are listed in `exposure/value_sources.csv`.
@@ -30,11 +30,11 @@ The first version of the model valued every hydro site at USD 2.5m per MW and so
 
 | | First version | Published costs |
 |---|---|---|
-| Portfolio value | USD 1.81bn | USD 1.46bn |
-| Average annual loss, JRC | USD 27.3m | USD 16.2m |
-| Average annual loss, Aqueduct | USD 4.0m | USD 2.6m |
-| 1-in-100 year loss (OEP), JRC | USD 337m | USD 197m |
-| 1-in-100 year loss (OEP), Aqueduct | USD 58m | USD 38m |
+| Portfolio value | USD 1.81bn | USD 1.50bn |
+| Average annual loss, JRC | USD 27.3m | USD 16.5m |
+| Average annual loss, Aqueduct | USD 4.0m | USD 2.7m |
+| 1-in-100 year loss (OEP), JRC | USD 337m | USD 199m |
+| 1-in-100 year loss (OEP), Aqueduct | USD 58m | USD 40m |
 
 **What this shows:**
 - **Loss estimates scale directly with value.** Rasuwagadhi drives most of the JRC loss. Its value fell from USD 278m to USD 137m, so JRC losses fell by about 40%.
