@@ -1,0 +1,88 @@
+# Nepal flood loss model in Oasis LMF
+
+A small catastrophe loss model for the 15 sites in the Nepal flood benchmark, built for the open-source Oasis Loss Modelling Framework. It follows the structure of PiWind, the Oasis example model, but uses flood depth instead of wind speed.
+
+It answers one question: **what would a standard catastrophe model, built on the free global flood maps, have expected these plants to lose?**
+
+## How to run it
+
+Use Python 3.10 or newer.
+
+```
+pip install oasislmf
+python build_model.py          # writes the exposure, keys, model data and settings
+bash run.sh                    # runs Oasis twice: JRC hazard, then Aqueduct hazard
+```
+
+The results go to `runs/jrc/output/` and `runs/aqueduct/output/`.
+
+## The four parts of the model
+
+Every Oasis model has the same four parts. Each part below lists its file or files and what it does.
+
+### 1. Exposure: what is at risk
+**File:** `exposure/location.csv`
+
+This is an OED location file with one row per site: its coordinates, the perils it covers (`ORF`, riverine flood) and its value (`BuildingTIV`).
+
+**Assumption:** we don't know the real asset values. Value is estimated as capacity × USD 2.5m per MW for hydro and USD 0.8m per MW for solar, which gives USD 1.8bn in total. Rasuwa Bhotekoshi is left out because it has no confirmed coordinates.
+
+### 2. Keys: linking each asset to the model
+**File:** `exposure/keys.csv`
+
+For each location, this file says which hazard cell (`AreaPerilID`) and which damage curve (`VulnerabilityID`) to use. Each site is its own hazard cell. Hydro uses curve 1 and solar uses curve 2.
+
+A real model generates this file with a lookup; here it is written directly.
+
+### 3. Hazard: how deep the water gets
+**Folder:** `model_data_jrc/` and `model_data_aqueduct/`
+
+- **`intensity_bin_dict.csv`.** Oasis never sees metres, only bin numbers. Bin 1 is dry. The other bins cover 0–0.25 m, 0.25–0.5 m, and so on, up to more than 6 m.
+- **`event_dict.csv` and `events_p.csv`.** These hold seven events, at the 1-in-10, 20, 50, 100, 200, 500 and 1,000 year floods. Each event stands for a band of return periods, so the 1-in-10 event happens at a rate of 1/10 − 1/20 = 0.05 a year.
+- **`footprint.csv`.** This file gives the depth bin at every site for every event. Depths come from the depths you pulled from the JRC maps (1-in-10, 100, 500) and the Aqueduct maps (1-in-10, 100, 1,000). Between those return periods they are interpolated on a log scale.
+- **`occurrence_lt.csv`.** This places the events on a 10,000-year timeline at their annual rates, so Oasis can build exceedance probability curves.
+
+**Assumptions:**
+- Every site sees the same return period in the same event, which means full correlation along the valley.
+- There is no uncertainty in the hazard.
+- Cells that were only the river channel are set to dry. This matches the "Channel" results in the report: Langtang Khola and Upper Trishuli-1 in JRC, and Chilime and Langtang Khola in Aqueduct.
+
+### 4. Vulnerability: how much damage that depth does
+**Files:** `vulnerability.csv` and `damage_bin_dict.csv`
+
+For each damage curve and depth bin, these files give the probability of each damage ratio (0%, 0–5%, 5–15%, … 95–100%). The mean damage comes from the JRC global depth-damage curve for industrial assets in Asia (Huizinga et al. 2017). It is spread with a beta distribution, so the model carries damage uncertainty.
+
+**Assumption:** hydro and solar use the same curve for now. Better curves for each asset type would be the first improvement to make.
+
+### Settings
+**File:** `analysis_settings.json`
+
+This file tells Oasis what to output:
+- ground-up loss for the whole portfolio, and by site;
+- the event loss table;
+- average annual loss;
+- exceedance probability curves.
+
+## Results
+
+Ground-up loss, full uncertainty:
+
+| | JRC hazard | Aqueduct hazard |
+|---|---|---|
+| Average annual loss | USD 27.3m (1.5% of value) | USD 4.0m (0.2%) |
+| 1-in-100 year loss (OEP) | USD 337m | USD 58m |
+| 1-in-500 year loss (OEP) | USD 379m | USD 76m |
+| Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Upper Trishuli-3B, Middle Trishuli Ganga |
+
+**What this shows:**
+- **The choice of flood map changes the answer about sevenfold.** It also changes which sites carry the loss, which matches the benchmark: the two maps flag different plants.
+- **Most of the real damage sits where the model shows no loss.** Trishuli (reported NPR 6.75bn), Langtang Khola, Chilime, Upper Trishuli-1 and the solar plant are all zero in both runs, because neither map floods them.
+- **Where the hazard was right, the damage curve did reasonably well.** Devighat's modelled 1-in-100 year loss is about USD 28m, against reported damage of NPR 4.5bn, roughly USD 32m.
+
+## Ways to improve it
+
+1. Real replacement values, from project costs.
+2. Asset-specific damage curves for hydropower headworks, powerhouses and solar arrays.
+3. Partial correlation between sites instead of full correlation.
+4. A debris-flow or GLOF hazard layer, which is the hazard that actually caused the loss.
+5. The insurance or financial terms of PIDG's exposure, using the Oasis financial module (FM) on top of the ground-up loss.

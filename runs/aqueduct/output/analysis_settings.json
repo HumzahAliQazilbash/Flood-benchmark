@@ -1,0 +1,39 @@
+{
+    "model_supplier_id": "Humzah",
+    "model_name_id": "NepalFlood",
+    "number_of_samples": 100,
+    "model_settings": {
+        "event_set": "p",
+        "event_occurrence_id": "lt"
+    },
+    "gul_threshold": 0,
+    "gul_output": true,
+    "gul_summaries": [
+        {
+            "id": 1,
+            "ord_output": {
+                "elt_moment": true,
+                "alt_period": true,
+                "return_period_file": true,
+                "ept_full_uncertainty_aep": true,
+                "ept_full_uncertainty_oep": true
+            }
+        },
+        {
+            "id": 2,
+            "oed_fields": [
+                "LocNumber"
+            ],
+            "ord_output": {
+                "elt_moment": true,
+                "alt_period": true
+            }
+        }
+    ],
+    "il_output": false,
+    "il_summaries": [],
+    "ri_output": false,
+    "ri_summaries": [],
+    "rl_output": false,
+    "rl_summaries": []
+}
