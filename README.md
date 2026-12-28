@@ -26,7 +26,9 @@ Every Oasis model has the same four parts. Each part below lists its file or fil
 
 This is an OED (Open Exposure Data) location file with one row per site: its coordinates, the perils it covers (`ORF:` riverine flood) and its value (`BuildingTIV`).
 
-**Assumption:** we don't know the real asset values. Value is estimated as capacity × USD 2.5m per MW for hydro and USD 0.8m per MW for solar, which gives USD 1.8bn in total. Rasuwa Bhotekoshi is left out because it has no confirmed coordinates.
+**Values:** seven sites use published project costs (Upper Trishuli-1, Upper Trishuli-3A, Super Trishuli, Rasuwagadhi, Upper Trishuli-3B and both solar parcels). The rest use capacity × USD 1.65m per MW, the median of the five published hydro costs. The total is about USD 1.46bn. `exposure/value_sources.csv` lists each value and where it came from.
+
+**Assumptions:** these are construction costs at the time they were reported, not inflation-adjusted replacement costs, and all rupee figures are converted at NPR 135 per USD. Rasuwa Bhotekoshi is left out because it has no confirmed coordinates.
 
 ### 2. Keys: linking each asset to the model
 
@@ -76,16 +78,16 @@ Ground-up loss, full uncertainty:
 
 |                              | JRC hazard                                              | Aqueduct hazard                          |
 | ---------------------------- | ------------------------------------------------------- | ---------------------------------------- |
-| Average annual loss          | USD 27.3m (1.5% of value)                               | USD 4.0m (0.2%)                          |
-| 1-in-100 year loss (OEP)     | USD 337m                                                | USD 58m                                  |
-| 1-in-500 year loss (OEP)     | USD 379m                                                | USD 76m                                  |
+| Average annual loss          | USD 16.2m (1.1% of value)                               | USD 2.6m (0.2%)                          |
+| 1-in-100 year loss (OEP)     | USD 197m                                                | USD 38m                                  |
+| 1-in-500 year loss (OEP)     | USD 224m                                                | USD 50m                                  |
 | Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Upper Trishuli-3B, Middle Trishuli Ganga |
 
 **What this shows:**
 
-- **The choice of flood map changes the answer about sevenfold.** It also changes which sites carry the loss, which matches the benchmark: the two maps flag different plants.
+- **The choice of flood map changes the answer about sixfold.** It also changes which sites carry the loss, which matches the benchmark: the two maps flag different plants.
 - **Most of the real damage sits where the model shows no loss.** Trishuli (reported NPR 6.75bn), Langtang Khola, Chilime, Upper Trishuli-1 and the solar plant are all zero in both runs, because neither map floods them.
-- **Where the hazard was right, the damage curve did reasonably well.** Devighat's modelled 1-in-100 year loss is about USD 28m, against reported damage of NPR 4.5bn, roughly USD 32m.
+- **Where the hazard was right, the damage curve did reasonably well.** Devighat's modelled 1-in-100 year loss is about USD 18m, against reported damage of NPR 4.5bn, roughly USD 34m. Its value is still an estimate from capacity, so a published cost would tighten this.
 
 ## Ways to improve it
 

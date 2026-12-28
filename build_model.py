@@ -41,7 +41,21 @@ SITES = [
 # In the benchmark these cells were the river channel itself, not floodplain at the asset,
 # so the model treats them as dry at the asset (same call as the report's "Channel" results).
 CHANNEL_ONLY = {"jrc": {"Langtang Khola", "Upper Trishuli-1"}, "aqueduct": {"Chilime", "Langtang Khola"}}
-COST_PER_MW = {"hydro": 2.5e6, "solar": 0.8e6}   # ASSUMPTION: USD replacement cost per MW
+# Asset values. Where a project cost has been published, use it; otherwise capacity x cost per MW.
+# These are construction costs at the time they were reported, not inflation-adjusted replacement costs.
+NPR_PER_USD = 135   # ASSUMPTION: one approximate exchange rate for all rupee figures
+PUBLISHED_COST_USD = {
+    # site: (USD, source)
+    "Upper Trishuli-1": (647e6, "Korea JoongAng Daily: USD 647m project"),
+    "Upper Trishuli-3A": (125.775e6, "MDWiki: USD 125.775m project cost"),
+    "Super Trishuli (control)": (136.178e6, "Power Technology: about USD 136.178m"),
+    "Rasuwagadhi": (18.47e9 / NPR_PER_USD, "Republica: cost rose to NPR 18.47bn"),
+    "Upper Trishuli-3B": (8.22e9 / NPR_PER_USD, "Himalayan Times: NPR 8.22bn incl. interest"),
+    "Nuwakot solar parcel A": (4e9 / 2 / NPR_PER_USD, "Dainiki: about NPR 4bn for 25 MW, split across 2 parcels"),
+    "Nuwakot solar parcel B": (4e9 / 2 / NPR_PER_USD, "Dainiki: about NPR 4bn for 25 MW, split across 2 parcels"),
+}
+# Fallback for sites with no published cost: median USD per MW of the five hydro projects above (~1.65m).
+COST_PER_MW = {"hydro": 1.65e6, "solar": 1.2e6}   # ASSUMPTION
 VULN_ID = {"hydro": 1, "solar": 2}
 PERIL = "ORF"                                     # OED code for riverine flood
 
@@ -179,9 +193,13 @@ def write_model(name, rps_key):
 def write_exposure():
     d = os.path.join(HERE, "exposure")
     os.makedirs(d, exist_ok=True)
-    loc, keys = [], []
+    loc, keys, sources = [], [], []
     for i, s in enumerate(SITES, start=1):
-        tiv = s[2] * COST_PER_MW[s[1]]
+        if s[0] in PUBLISHED_COST_USD:
+            tiv, src = PUBLISHED_COST_USD[s[0]]
+        else:
+            tiv, src = s[2] * COST_PER_MW[s[1]], f"Estimate: {s[2]} MW x USD {COST_PER_MW[s[1]] / 1e6:.2f}m per MW"
+        sources.append({"LocNumber": f"L{i:02d}", "LocName": s[0], "BuildingTIV_USD": round(tiv), "ValueSource": src})
         loc.append({"PortNumber": "NEPAL1", "AccNumber": "PIDG-DEMO", "LocNumber": f"L{i:02d}", "LocName": s[0],
                     "Latitude": s[3], "Longitude": s[4], "CountryCode": "NP",
                     "OccupancyCode": 1300 if s[1] == "hydro" else 1301, "ConstructionCode": 5000,
@@ -191,6 +209,7 @@ def write_exposure():
                      "VulnerabilityID": VULN_ID[s[1]]})
     pd.DataFrame(loc).to_csv(os.path.join(d, "location.csv"), index=False)
     pd.DataFrame(keys).to_csv(os.path.join(d, "keys.csv"), index=False)
+    pd.DataFrame(sources).to_csv(os.path.join(d, "value_sources.csv"), index=False)
     print("wrote", d)
 
 def write_settings():

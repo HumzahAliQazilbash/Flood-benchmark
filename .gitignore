@@ -1,1 +1,5 @@
 oasis-env/
+runs/*/input/
+runs/*/log/
+runs/*/static/
+runs/*/run_kernel.sh
