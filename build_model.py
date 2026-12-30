@@ -211,4 +211,5 @@ if __name__ == "__main__":
     write_exposure()
     write_model("jrc", "jrc")
     write_model("aqueduct", "aqueduct")
+    write_model("jrcbuf", "jrcbuf")
     write_settings()

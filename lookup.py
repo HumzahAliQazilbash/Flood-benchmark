@@ -23,7 +23,7 @@ NPR_PER_USD = 135   # ASSUMPTION: one approximate exchange rate for all rupee fi
 
 # Hazard maps used, and the return periods to read for each. Every <hazard>_rp<N> column in
 # inputs/sites.csv is picked up automatically, so adding a column (e.g. jrc_rp20) adds that return period.
-HAZARDS = ["jrc", "aqueduct"]
+HAZARDS = ["jrc", "aqueduct", "jrcbuf"]   # jrcbuf = JRC median flooded-land depth within 200 m
 
 
 def hazard_rps(sites):

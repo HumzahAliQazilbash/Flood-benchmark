@@ -2,7 +2,7 @@
 # Run the Nepal flood model in Oasis with each hazard set.
 set -e
 cd "$(dirname "$0")"
-for hazard in jrc aqueduct; do
+for hazard in jrc aqueduct jrcbuf; do
   rm -rf "runs/$hazard"
   oasislmf model run \
     --oed-location-csv exposure/location.csv \

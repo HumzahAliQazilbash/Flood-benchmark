@@ -122,6 +122,17 @@ Ground-up loss, full uncertainty:
 | 1-in-500 year loss (OEP)     | USD 226m                                                | USD 95m                                                           |
 | Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Chilime, Langtang Khola, Upper Trishuli-3B, Middle Trishuli Ganga |
 
+JRC with a 200 m buffer (`jrcbuf`): instead of the depth at the single point, each site takes the median depth of the flooded land cells within 200 m, with the river channel removed (`gee/jrc_buffer_median.js`, results in `inputs/hazard_extracts/`). It uses all seven JRC return periods (10, 20, 50, 75, 100, 200, 500).
+
+| Ground-up loss               | JRC point | Aqueduct | JRC 200 m buffer |
+| ---------------------------- | --------- | -------- | ---------------- |
+| Average annual loss          | USD 16.5m | USD 5.1m | USD 58.6m        |
+| 1-in-100 year loss (OEP)     | USD 199m  | USD 72m  | USD 708m         |
+| 1-in-1,000 year loss (OEP)   | USD 235m  | USD 100m | USD 833m         |
+| Lender average annual loss   | USD 4.5m  | USD 1.3m | USD 15.9m        |
+
+**Read the buffer run with care.** It floods all 10 damaged sites and none of the 5 undamaged ones, but several rest on very few cells. Upper Trishuli-1 (USD 647m, almost half the buffer run's annual loss) is flooded by a single cell at the edge of its circle; Chilime by one cell; solar parcel B by the same two cells as Devighat, 130 m away. Rasuwagadhi's 10.6 m median is probably river the permanent-water layer missed. Treat it as a high case, not a central estimate.
+
 Lender loss (30% share after a 5% deductible), full uncertainty. The lender's exposure is 30% of USD 1.50bn, about USD 449m:
 
 |                            | JRC hazard                         | Aqueduct hazard |
