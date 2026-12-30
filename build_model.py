@@ -148,6 +148,13 @@ def write_model(name, rps_key):
             raise SystemExit(f"failed: {cmd}")
     print("wrote", d)
 
+# ---------------------------------------------------------------- 5. Financial terms (Oasis FM)
+# ASSUMPTION: an illustrative lender view. Each plant carries a deductible of 5% of its value
+# (the first 5% of value lost is retained by the owner), and the lender holds 30% of what remains.
+# Lender loss per plant = 30% x max(0, ground-up loss - 5% of value).
+DEDUCTIBLE_SHARE_OF_VALUE = 0.05
+LENDER_SHARE = 0.30
+
 def write_exposure():
     d = os.path.join(HERE, "exposure")
     os.makedirs(d, exist_ok=True)
@@ -160,10 +167,21 @@ def write_exposure():
                     "Latitude": s["latitude"], "Longitude": s["longitude"], "CountryCode": "NP",
                     "OccupancyCode": s["occupancy_code"], "ConstructionCode": s["construction_code"],
                     "LocPerilsCovered": PERIL, "BuildingTIV": s["tiv"], "OtherTIV": 0, "ContentsTIV": 0, "BITIV": 0,
-                    "LocCurrency": "USD"})
+                    "LocCurrency": "USD",
+                    # deductible written as an amount (DedType 0) so its meaning is unambiguous
+                    "LocPeril": PERIL, "LocDed1Building": round(DEDUCTIBLE_SHARE_OF_VALUE * s["tiv"], 2), "LocDedType1Building": 0,
+                    })
         keys.append({"LocID": i, "PerilID": PERIL, "CoverageTypeID": 1, "AreaPerilID": i,
                      "VulnerabilityID": s["vulnerability_id"]})
     pd.DataFrame(loc).to_csv(os.path.join(d, "location.csv"), index=False)
+    # One account and one policy. The deductible sits on each location; the lender share on the policy.
+    # The lender's 30% share is applied as a policy layer: one layer from zero up to the whole
+    # portfolio value, with LayerParticipation = 30%.
+    total_value = sum(s["tiv"] for s in SITES)
+    pd.DataFrame([{"PortNumber": "NEPAL1", "AccNumber": "DEMO", "PolNumber": "POL1",
+                   "PolPerilsCovered": PERIL, "AccCurrency": "USD", "LayerNumber": 1,
+                   "LayerParticipation": LENDER_SHARE, "LayerAttachment": 0,
+                   "LayerLimit": round(total_value, 2)}]).to_csv(os.path.join(d, "account.csv"), index=False)
     pd.DataFrame(keys).to_csv(os.path.join(d, "keys.csv"), index=False)
     pd.DataFrame(sources).to_csv(os.path.join(d, "value_sources.csv"), index=False)
     print("wrote", d)
@@ -174,6 +192,13 @@ def write_settings():
         "model_settings": {"event_set": "p", "event_occurrence_id": "lt"},
         "gul_threshold": 0, "gul_output": True,
         "gul_summaries": [
+            {"id": 1, "ord_output": {"elt_moment": True, "alt_period": True, "return_period_file": True,
+                                     "ept_full_uncertainty_aep": True, "ept_full_uncertainty_oep": True}},
+            {"id": 2, "oed_fields": ["LocNumber"], "ord_output": {"elt_moment": True, "alt_period": True}},
+        ],
+        # Insured loss: ground-up loss after the financial terms (the lender's share)
+        "il_output": True,
+        "il_summaries": [
             {"id": 1, "ord_output": {"elt_moment": True, "alt_period": True, "return_period_file": True,
                                      "ept_full_uncertainty_aep": True, "ept_full_uncertainty_oep": True}},
             {"id": 2, "oed_fields": ["LocNumber"], "ord_output": {"elt_moment": True, "alt_period": True}},

@@ -89,13 +89,24 @@ For each damage curve and depth bin, these files give the probability of each da
 
 **Assumption:** hydro and solar use the same curve for now. Better curves for each asset type would be the first improvement to make.
 
+### 5. Financial terms: who pays for the damage
+
+**Files:** `exposure/location.csv` (deductible) and `exposure/account.csv` (lender share)
+
+The four parts above give the **ground-up loss**: the total physical damage. The Oasis financial module (FM) then applies financial terms to give the loss to one party, in this case a lender. These terms are illustrative, not taken from any real deal:
+
+- **Deductible: 5% of each plant's value.** The owner absorbs the first 5% of value lost at each plant. It is written as an amount (`LocDed1Building`, `LocDedType1Building = 0`) so its meaning is unambiguous.
+- **Lender share: 30%.** The lender bears 30% of whatever is left, applied as one policy layer from zero up to the whole portfolio value (`LayerParticipation = 0.3`).
+
+So for each plant in each event: **lender loss = 30% × max(0, ground-up loss − 5% of value)**. For example, Rasuwagadhi is valued at about USD 137m, so its deductible is about USD 6.8m. A USD 100m ground-up loss there gives a lender loss of 30% × (100 − 6.8) ≈ USD 28m.
+
 ### Settings
 
 **File:** `analysis_settings.json`
 
 This file tells Oasis what to output:
 
-- ground-up loss for the whole portfolio, and by site;
+- ground-up loss (`gul_` files) and lender loss after the financial terms (`il_` files), for the whole portfolio and by site;
 - the event loss table;
 - average annual loss;
 - exceedance probability curves.
@@ -111,8 +122,18 @@ Ground-up loss, full uncertainty:
 | 1-in-500 year loss (OEP)     | USD 226m                                                | USD 95m                                                           |
 | Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Chilime, Langtang Khola, Upper Trishuli-3B, Middle Trishuli Ganga |
 
+Lender loss (30% share after a 5% deductible), full uncertainty. The lender's exposure is 30% of USD 1.50bn, about USD 449m:
+
+|                          | JRC hazard                          | Aqueduct hazard                     |
+| ------------------------ | ----------------------------------- | ----------------------------------- |
+| Average annual loss      | USD 4.5m (1.0% of lender exposure)  | USD 1.3m (0.3%)                     |
+| 1-in-100 year loss (OEP) | USD 55m                             | USD 19m                             |
+| 1-in-500 year loss (OEP) | USD 63m                             | USD 26m                             |
+| 1-in-1,000 year loss (OEP) | USD 66m                           | USD 27m                             |
+
 **What this shows:**
 
+- **The deductible matters most for small, frequent losses.** Before the 30% share, the deductible cuts JRC's average annual loss by about 9% and Aqueduct's by about 16%. Aqueduct's shallower depths give smaller losses, and more of each one falls under the deductible.
 - **The choice of flood map changes the answer about threefold.** It also changes which sites carry the loss, which matches the benchmark: the two maps flag different plants, with no overlap.
 - **Most of the real damage sits where the model shows no loss.** Trishuli (reported NPR 6.75bn), Upper Trishuli-1 and the solar plant are zero in both runs, because neither map floods them.
 - **Where the hazard was right, the damage curve did reasonably well.** Devighat's modelled 1-in-100 year loss is about USD 21m, against reported damage of NPR 4.5bn, roughly USD 34m. Its value is still an estimate from capacity, so a published cost would tighten this.
@@ -123,5 +144,5 @@ Ground-up loss, full uncertainty:
 2. Asset-specific damage curves for hydropower headworks, powerhouses and solar arrays.
 3. Partial correlation between sites instead of full correlation.
 4. A debris-flow or GLOF hazard layer, which is the hazard that actually caused the loss.
-5. The insurance or financial terms of a lender's exposure, using the Oasis financial module (FM) on top of the ground-up loss.
+5. Real financial terms: each plant's actual debt share, and any insurance cover with its deductible and limit, in place of the illustrative 5% deductible and 30% share. Business interruption (lost revenue while a plant is offline) could be added as `BITIV`, which for hydropower is often the larger loss.
 6. **To do:** run the model with mean damage only (no damage uncertainty) as well as with full uncertainty, and compare the results. Expected annual loss should barely change, but the bad-year losses (1-in-100 and above) should come out lower without the uncertainty. The 15% spread is itself an assumption, so this shows how much the results depend on it.
