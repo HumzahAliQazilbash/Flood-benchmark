@@ -124,12 +124,12 @@ Ground-up loss, full uncertainty:
 
 Lender loss (30% share after a 5% deductible), full uncertainty. The lender's exposure is 30% of USD 1.50bn, about USD 449m:
 
-|                          | JRC hazard                          | Aqueduct hazard                     |
-| ------------------------ | ----------------------------------- | ----------------------------------- |
-| Average annual loss      | USD 4.5m (1.0% of lender exposure)  | USD 1.3m (0.3%)                     |
-| 1-in-100 year loss (OEP) | USD 55m                             | USD 19m                             |
-| 1-in-500 year loss (OEP) | USD 63m                             | USD 26m                             |
-| 1-in-1,000 year loss (OEP) | USD 66m                           | USD 27m                             |
+|                            | JRC hazard                         | Aqueduct hazard |
+| -------------------------- | ---------------------------------- | --------------- |
+| Average annual loss        | USD 4.5m (1.0% of lender exposure) | USD 1.3m (0.3%) |
+| 1-in-100 year loss (OEP)   | USD 55m                            | USD 19m         |
+| 1-in-500 year loss (OEP)   | USD 63m                            | USD 26m         |
+| 1-in-1,000 year loss (OEP) | USD 66m                            | USD 27m         |
 
 **What this shows:**
 
