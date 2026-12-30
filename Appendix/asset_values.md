@@ -32,9 +32,11 @@ For comparison only: the first version of the model, now replaced, valued every 
 |---|---|---|
 | Portfolio value | USD 1.81bn | USD 1.50bn |
 | Average annual loss, JRC | USD 27.3m | USD 16.5m |
-| Average annual loss, Aqueduct | USD 4.0m | USD 2.7m |
+| Average annual loss, Aqueduct | USD 4.0m | USD 2.7m* |
 | 1-in-100 year loss (OEP), JRC | USD 337m | USD 199m |
-| 1-in-100 year loss (OEP), Aqueduct | USD 58m | USD 40m |
+| 1-in-100 year loss (OEP), Aqueduct | USD 58m | USD 40m* |
+
+\* These Aqueduct figures treat Chilime and Langtang Khola as river channel, as the earlier versions did. Aqueduct's 1 km cells are now counted as flooding these sites, which raises the Aqueduct results to USD 5.1m a year and USD 72m at 1-in-100. See the README for current results.
 
 **What this shows:**
 - **Loss estimates scale directly with value.** Rasuwagadhi drives most of the JRC loss. Its value fell from USD 278m to USD 137m, so JRC losses fell by about 40%.

@@ -79,7 +79,7 @@ For each location, this file says which hazard cell (`AreaPerilID`) and which da
 
 - Every flood event modelled hits all 15 sites at specified return period, would overestimate the loss damage in flood years (1-in-100, 1-in-500 etc.). Important for insurers, how much cost in a particular flood event.
 - There is no uncertainty in the depth predicted by WRI and JRC models.
-- Cells that were only the river channel are set to dry. This matches the "Channel" results in the report: Langtang Khola and Upper Trishuli-1 in JRC, and Chilime and Langtang Khola in Aqueduct.
+- In JRC, cells that are only the river channel are set to dry: Langtang Khola (about 18 m of water even at 1-in-10) and Upper Trishuli-1 (a flat 1 m at every return period). Aqueduct's 1 km cells are too coarse to separate river from floodplain, so every wet Aqueduct cell counts as flooding the site.
 
 ### 4. Vulnerability: how much damage that depth does
 
@@ -106,15 +106,15 @@ Ground-up loss, full uncertainty:
 
 |                              | JRC hazard                                              | Aqueduct hazard                          |
 | ---------------------------- | ------------------------------------------------------- | ---------------------------------------- |
-| Average annual loss          | USD 16.5m (1.1% of value)                               | USD 2.7m (0.2%)                          |
-| 1-in-100 year loss (OEP)     | USD 199m                                                | USD 40m                                  |
-| 1-in-500 year loss (OEP)     | USD 226m                                                | USD 51m                                  |
-| Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Upper Trishuli-3B, Middle Trishuli Ganga |
+| Average annual loss          | USD 16.5m (1.1% of value)                               | USD 5.1m (0.3%)                          |
+| 1-in-100 year loss (OEP)     | USD 199m                                                | USD 72m                                  |
+| 1-in-500 year loss (OEP)     | USD 226m                                                | USD 95m                                  |
+| Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Chilime, Langtang Khola, Upper Trishuli-3B, Middle Trishuli Ganga |
 
 **What this shows:**
 
-- **The choice of flood map changes the answer about sixfold.** It also changes which sites carry the loss, which matches the benchmark: the two maps flag different plants.
-- **Most of the real damage sits where the model shows no loss.** Trishuli (reported NPR 6.75bn), Langtang Khola, Chilime, Upper Trishuli-1 and the solar plant are all zero in both runs, because neither map floods them.
+- **The choice of flood map changes the answer about threefold.** It also changes which sites carry the loss, which matches the benchmark: the two maps flag different plants, with no overlap.
+- **Most of the real damage sits where the model shows no loss.** Trishuli (reported NPR 6.75bn), Upper Trishuli-1 and the solar plant are zero in both runs, because neither map floods them.
 - **Where the hazard was right, the damage curve did reasonably well.** Devighat's modelled 1-in-100 year loss is about USD 21m, against reported damage of NPR 4.5bn, roughly USD 34m. Its value is still an estimate from capacity, so a published cost would tighten this.
 
 ## Ways to improve it
