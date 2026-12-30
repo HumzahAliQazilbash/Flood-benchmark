@@ -32,7 +32,7 @@ var sites = ee.FeatureCollection([
 var jrc = ee.ImageCollection('JRC/CEMS_GLOFAS/FloodHazard/v2_1').mosaic();
 // CHECK in the dataset's band description what permanent_water_class values mean.
 // Here any value above 0 is treated as permanent water (the river itself).
-var permanent = jrc.select('permanent_water_class').gt(0);
+var permanent = jrc.select('permanent_water_class').unmask(0).gt(0);   // cells with no value count as land
 var land = permanent.not();
 
 var rows = ee.FeatureCollection(ee.List(RADII).map(function (r) {
