@@ -104,11 +104,11 @@ This file tells Oasis what to output:
 
 Ground-up loss, full uncertainty:
 
-|                              | JRC hazard                                              | Aqueduct hazard                          |
-| ---------------------------- | ------------------------------------------------------- | ---------------------------------------- |
-| Average annual loss          | USD 16.5m (1.1% of value)                               | USD 5.1m (0.3%)                          |
-| 1-in-100 year loss (OEP)     | USD 199m                                                | USD 72m                                  |
-| 1-in-500 year loss (OEP)     | USD 226m                                                | USD 95m                                  |
+|                              | JRC hazard                                              | Aqueduct hazard                                                   |
+| ---------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------- |
+| Average annual loss          | USD 16.5m (1.1% of value)                               | USD 5.1m (0.3%)                                                   |
+| 1-in-100 year loss (OEP)     | USD 199m                                                | USD 72m                                                           |
+| 1-in-500 year loss (OEP)     | USD 226m                                                | USD 95m                                                           |
 | Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Chilime, Langtang Khola, Upper Trishuli-3B, Middle Trishuli Ganga |
 
 **What this shows:**
