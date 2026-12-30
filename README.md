@@ -124,3 +124,4 @@ Ground-up loss, full uncertainty:
 3. Partial correlation between sites instead of full correlation.
 4. A debris-flow or GLOF hazard layer, which is the hazard that actually caused the loss.
 5. The insurance or financial terms of a lender's exposure, using the Oasis financial module (FM) on top of the ground-up loss.
+6. **To do:** run the model with mean damage only (no damage uncertainty) as well as with full uncertainty, and compare the results. Expected annual loss should barely change, but the bad-year losses (1-in-100 and above) should come out lower without the uncertainty. The 15% spread is itself an assumption, so this shows how much the results depend on it.
