@@ -122,7 +122,7 @@ Ground-up loss, full uncertainty:
 | 1-in-500 year loss (OEP)     | USD 226m                                                | USD 95m                                                           |
 | Sites with any modelled loss | Rasuwagadhi, Mailung Khola, Upper Trishuli-3A, Devighat | Chilime, Langtang Khola, Upper Trishuli-3B, Middle Trishuli Ganga |
 
-JRC with a 200 m buffer (`jrcbuf`): instead of the depth at the single point, each site takes the median depth of the flooded land cells within 200 m, with the river channel removed (`gee/jrc_buffer_median.js`, results in `inputs/hazard_extracts/`). It uses all seven JRC return periods (10, 20, 50, 75, 100, 200, 500).
+JRC with a 200 m buffer (`jrcbuf`): instead of the depth at the single point, each site takes the median depth of the flooded land cells within 200 m, with the river channel removed (`gee/jrc_buffer_median.js`, results in `inputs/hazard_extracts/`). All the Earth Engine scripts behind the analysis, including the point depths, Aqueduct and the Sentinel-1 and Sentinel-2 checks, are listed in [`gee/README.md`](gee/README.md). It uses all seven JRC return periods (10, 20, 50, 75, 100, 200, 500).
 
 Two sites are set back to their point depths after review: **Upper Trishuli-1** (its only flooded cell sat at the edge of the circle, unlikely to reach the plant; the point is river channel, so it stays dry) and **Rasuwagadhi** (its 10.6 m buffer median is river the permanent-water layer missed).
 
