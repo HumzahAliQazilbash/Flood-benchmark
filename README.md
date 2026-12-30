@@ -33,7 +33,6 @@ To add an asset:
 3. **Give it flood depths, in one of two ways.**
    - Type the depths into the `jrc_rp*` and `aqueduct_rp*` columns, for example from your Earth Engine scripts.
    - Or leave them blank and save the hazard maps as GeoTIFFs, named like `hazard_maps/jrc/rp100.tif`. The lookup then reads the depth at the site's coordinates. This needs `pip install rasterio`.
-   - To use more return periods, add a column per return period, for example `jrc_rp20` or `jrc_rp50`. The lookup picks up every `<hazard>_rp<N>` column automatically, and more return periods make the event bands narrower.
 4. **Mark channel cells if needed.** If a hazard map's wet cell is only the river channel, not the asset, put `jrc`, `aqueduct` or `jrc;aqueduct` in `channel_only`.
 5. **Run it.** Run `python build_model.py`, then `bash run.sh`.
 
@@ -78,8 +77,8 @@ For each location, this file says which hazard cell (`AreaPerilID`) and which da
 
 **Assumptions:**
 
-- Every site sees the same return period in the same event, which means full correlation along the valley.
-- There is no uncertainty in the hazard.
+- Every flood event modelled hits all 15 sites at specified return period, would overestimate the loss damage in flood years (1-in-100, 1-in-500 etc.). Important for insurers, how much cost in a particular flood event.
+- There is no uncertainty in the depth predicted by WRI and JRC models.
 - Cells that were only the river channel are set to dry. This matches the "Channel" results in the report: Langtang Khola and Upper Trishuli-1 in JRC, and Chilime and Langtang Khola in Aqueduct.
 
 ### 4. Vulnerability: how much damage that depth does
