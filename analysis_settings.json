@@ -29,5 +29,28 @@
         "alt_period": true
       }
     }
+  ],
+  "il_output": true,
+  "il_summaries": [
+    {
+      "id": 1,
+      "ord_output": {
+        "elt_moment": true,
+        "alt_period": true,
+        "return_period_file": true,
+        "ept_full_uncertainty_aep": true,
+        "ept_full_uncertainty_oep": true
+      }
+    },
+    {
+      "id": 2,
+      "oed_fields": [
+        "LocNumber"
+      ],
+      "ord_output": {
+        "elt_moment": true,
+        "alt_period": true
+      }
+    }
   ]
 }

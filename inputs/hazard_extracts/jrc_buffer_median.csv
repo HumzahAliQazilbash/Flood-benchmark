@@ -1,0 +1,106 @@
+name,return_period,median_depth_land,flooded_cells
+Rasuwagadhi,10,9.78499984741211,3
+Chilime,10,0.6869999766349792,1
+Langtang Khola,10,2.3420000076293945,4
+Mailung Khola,10,0.7120000123977661,6
+Upper Mailung,10,0,0
+Upper Trishuli-3A,10,0.6399999856948853,4
+Trishuli,10,0,0
+Devighat,10,1.559000015258789,2
+Nuwakot solar parcel A,10,0,0
+Nuwakot solar parcel B,10,1.559000015258789,2
+Upper Trishuli-1,10,0.7120000123977661,1
+Upper Trishuli-3B,10,0.8519999980926514,4
+Sanjen Khola,10,0,0
+Middle Trishuli Ganga,10,3.119999885559082,3
+Super Trishuli (control),10,0,0
+Rasuwagadhi,20,10.057000160217285,3
+Chilime,20,0.8080000281333923,1
+Langtang Khola,20,2.5239999294281006,4
+Mailung Khola,20,0.8999999761581421,6
+Upper Mailung,20,0,0
+Upper Trishuli-3A,20,0.7649999856948853,4
+Trishuli,20,0,0
+Devighat,20,1.86899995803833,2
+Nuwakot solar parcel A,20,0,0
+Nuwakot solar parcel B,20,1.86899995803833,2
+Upper Trishuli-1,20,0.9340000152587891,1
+Upper Trishuli-3B,20,1.0190000534057617,4
+Sanjen Khola,20,0,0
+Middle Trishuli Ganga,20,3.388000011444092,3
+Super Trishuli (control),20,0,0
+Rasuwagadhi,50,10.369000434875488,3
+Chilime,50,0.949999988079071,1
+Langtang Khola,50,2.7339999675750732,4
+Mailung Khola,50,1.0460000038146973,7
+Upper Mailung,50,0,0
+Upper Trishuli-3A,50,0.9139999747276306,4
+Trishuli,50,0,0
+Devighat,50,2.243000030517578,2
+Nuwakot solar parcel A,50,0,0
+Nuwakot solar parcel B,50,2.243000030517578,2
+Upper Trishuli-1,50,1.1710000038146973,1
+Upper Trishuli-3B,50,1.215999960899353,4
+Sanjen Khola,50,0,0
+Middle Trishuli Ganga,50,3.691999912261963,3
+Super Trishuli (control),50,0,0
+Rasuwagadhi,75,10.494000434875488,3
+Chilime,75,1.0080000162124634,1
+Langtang Khola,75,2.819000005722046,4
+Mailung Khola,75,1.1039999723434448,7
+Upper Mailung,75,0,0
+Upper Trishuli-3A,75,0.9769999980926514,4
+Trishuli,75,0,0
+Devighat,75,2.4000000953674316,2
+Nuwakot solar parcel A,75,0,0
+Nuwakot solar parcel B,75,2.4000000953674316,2
+Upper Trishuli-1,75,1.2640000581741333,1
+Upper Trishuli-3B,75,1.2979999780654907,4
+Sanjen Khola,75,0,0
+Middle Trishuli Ganga,75,3.813999891281128,3
+Super Trishuli (control),75,0,0
+Rasuwagadhi,100,10.579999923706055,3
+Chilime,100,1.0470000505447388,1
+Langtang Khola,100,2.878000020980835,4
+Mailung Khola,100,1.1430000066757202,7
+Upper Mailung,100,0,0
+Upper Trishuli-3A,100,1.0199999809265137,4
+Trishuli,100,0,0
+Devighat,100,2.509000062942505,2
+Nuwakot solar parcel A,100,0,0
+Nuwakot solar parcel B,100,2.509000062942505,2
+Upper Trishuli-1,100,1.3270000219345093,1
+Upper Trishuli-3B,100,1.3539999723434448,4
+Sanjen Khola,100,0,0
+Middle Trishuli Ganga,100,3.8970000743865967,3
+Super Trishuli (control),100,0,0
+Rasuwagadhi,200,10.777000427246094,3
+Chilime,200,1.1390000581741333,1
+Langtang Khola,200,3.01200008392334,4
+Mailung Khola,200,1.2309999465942383,7
+Upper Mailung,200,0,0
+Upper Trishuli-3A,200,1.121999979019165,4
+Trishuli,200,0,0
+Devighat,200,2.7639999389648438,2
+Nuwakot solar parcel A,200,0,0
+Nuwakot solar parcel B,200,2.7639999389648438,2
+Upper Trishuli-1,200,1.468000054359436,1
+Upper Trishuli-3B,200,1.4850000143051147,4
+Sanjen Khola,200,0,0
+Middle Trishuli Ganga,200,4.0879998207092285,3
+Super Trishuli (control),200,0,0
+Rasuwagadhi,500,11.017999649047852,3
+Chilime,500,1.253999948501587,1
+Langtang Khola,500,3.177999973297119,4
+Mailung Khola,500,1.3389999866485596,7
+Upper Mailung,500,0,0
+Upper Trishuli-3A,500,1.2519999742507935,4
+Trishuli,500,0,0
+Devighat,500,3.0889999866485596,3
+Nuwakot solar parcel A,500,0,0
+Nuwakot solar parcel B,500,3.0889999866485596,2
+Upper Trishuli-1,500,1.6399999856948853,1
+Upper Trishuli-3B,500,1.6490000486373901,4
+Sanjen Khola,500,0,0
+Middle Trishuli Ganga,500,4.322000026702881,3
+Super Trishuli (control),500,0,0

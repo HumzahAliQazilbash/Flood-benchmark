@@ -1,0 +1,16 @@
+name,asset_type,capacity_mw,latitude,longitude,published_cost,cost_currency,cost_source,jrc_rp10,jrc_rp100,jrc_rp500,aqueduct_rp10,aqueduct_rp100,aqueduct_rp1000,channel_only,reported_damage_npr_bn,jrcbuf_rp10,jrcbuf_rp20,jrcbuf_rp50,jrcbuf_rp75,jrcbuf_rp100,jrcbuf_rp200,jrcbuf_rp500
+Rasuwagadhi,hydro,111.0,28.2392,85.3575,18470000000.0,NPR,Republica: cost rose to NPR 18.47bn,1.485,2.28,2.718,0.0,0.0,0.0,,,1.485,1.757,2.069,2.194,2.28,2.477,2.718
+Chilime,hydro,22.1,28.16603,85.34075,,,,0.0,0.0,0.0,0.3853,0.8659,1.3378,,,0.687,0.808,0.95,1.008,1.047,1.139,1.254
+Langtang Khola,hydro,20.0,28.16389,85.34132,,,,18.14,18.67,18.966,0.3853,0.8659,1.3378,jrc,2.7,2.342,2.524,2.734,2.819,2.878,3.012,3.178
+Mailung Khola,hydro,5.0,28.0705,85.2073,,,,8.61,9.219,9.528,0.0,0.0,0.0,,,0.712,0.9,1.046,1.104,1.143,1.231,1.339
+Upper Mailung,hydro,14.8,28.0989,85.1833,,,,0.0,0.0,0.0,0.0,0.0,0.0,,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Upper Trishuli-3A,hydro,60.0,28.0258,85.1872,125775000.0,USD,MDWiki: USD 125.775m project cost,0.64,1.02,1.252,0.0,0.0,0.0,,,0.64,0.765,0.914,0.977,1.02,1.122,1.252
+Trishuli,hydro,24.0,27.9464,85.1661,,,,0.0,0.0,0.0,0.0,0.0,0.0,,6.75,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Devighat,hydro,14.1,27.8884,85.1345,,,,1.559,2.509,3.089,0.0,0.0,0.0,,4.536,1.559,1.869,2.243,2.4,2.509,2.764,3.089
+Nuwakot solar parcel A,solar,12.5,27.88076,85.12425,2000000000.0,NPR,"Dainiki: about NPR 4bn for 25 MW, split across 2 parcels",0.0,0.0,0.0,0.0,0.0,0.0,,3.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nuwakot solar parcel B,solar,12.5,27.88859,85.13322,2000000000.0,NPR,"Dainiki: about NPR 4bn for 25 MW, split across 2 parcels",0.0,0.0,0.0,0.0,0.0,0.0,,,1.559,1.869,2.243,2.4,2.509,2.764,3.089
+Upper Trishuli-1,hydro,216.0,28.0737,85.208,647000000.0,USD,Korea JoongAng Daily: USD 647m project,1.0,1.0,1.0,0.0,0.0,0.0,jrc,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Upper Trishuli-3B,hydro,37.0,27.996,85.1836,8220000000.0,NPR,Himalayan Times: NPR 8.22bn incl. interest,0.0,0.0,0.0,0.3853,0.8659,1.3378,,,0.852,1.019,1.216,1.298,1.354,1.485,1.649
+Sanjen Khola,hydro,78.0,28.2442,85.2861,,,,0.0,0.0,0.0,0.0,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Middle Trishuli Ganga,hydro,15.6,27.963333,85.175,,,,0.0,0.0,0.0,0.3853,0.8659,1.3378,,,3.12,3.388,3.692,3.814,3.897,4.088,4.322
+Super Trishuli (control),hydro,100.0,27.8683,84.6424,136178000.0,USD,Power Technology: about USD 136.178m,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
