@@ -126,13 +126,13 @@ JRC with a 200 m buffer (`jrcbuf`): instead of the depth at the single point, ea
 
 Two sites are set back to their point depths after review: **Upper Trishuli-1** (its only flooded cell sat at the edge of the circle, unlikely to reach the plant; the point is river channel, so it stays dry) and **Rasuwagadhi** (its 10.6 m buffer median is river the permanent-water layer missed).
 
-| Ground-up loss               | JRC point | Aqueduct | JRC 200 m buffer |
-| ---------------------------- | --------- | -------- | ---------------- |
-| Average annual loss          | USD 16.5m | USD 5.1m | USD 27.0m        |
-| 1-in-100 year loss (OEP)     | USD 199m  | USD 72m  | USD 317m         |
-| 1-in-1,000 year loss (OEP)   | USD 235m  | USD 100m | USD 363m         |
-| Lender average annual loss   | USD 4.5m  | USD 1.3m | USD 7.4m         |
-| Lender 1-in-100 year loss    | USD 55m   | USD 19m  | USD 88m          |
+| Ground-up loss             | JRC point | Aqueduct | JRC 200 m buffer |
+| -------------------------- | --------- | -------- | ---------------- |
+| Average annual loss        | USD 16.5m | USD 5.1m | USD 27.0m        |
+| 1-in-100 year loss (OEP)   | USD 199m  | USD 72m  | USD 317m         |
+| 1-in-1,000 year loss (OEP) | USD 235m  | USD 100m | USD 363m         |
+| Lender average annual loss | USD 4.5m  | USD 1.3m | USD 7.4m         |
+| Lender 1-in-100 year loss  | USD 55m   | USD 19m  | USD 88m          |
 
 The buffer run floods 9 of the 10 damaged sites and none of the 5 undamaged ones. Some hits still rest on few cells: Chilime on one, and solar parcel B on the same two cells as Devighat, 130 m away.
 
